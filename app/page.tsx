@@ -1,42 +1,34 @@
 import type { Metadata } from 'next'
-import { createClient } from '@/lib/supabase/server'
-import { getNewsWithFallback, getResources, getJobCategoryCounts } from '@/lib/api'
-import { MOCK_RESOURCES } from '@/lib/mock-resources'
-import HomeClient from '@/components/home/HomeClient'
+import JobsBoard, { type JobsBoardSearchParams } from '@/components/jobs/JobsBoard'
+import { SITE_URL } from '@/lib/constants'
 
+// The jobs board itself -- "/" renders it directly rather than redirecting
+// to /jobs, so there's no redirect chain for crawlers or shared links to
+// follow. /jobs stays live as the same board (see app/jobs/page.tsx) and
+// points its canonical tag back here, so the two never compete as
+// duplicate content.
 export const metadata: Metadata = {
   title: 'Corestack — Data Center Jobs',
   description:
     'The job board for the people building the cloud. Operations, construction, power, cooling, and networking roles across the data center industry.',
+  alternates: {
+    canonical: SITE_URL,
+  },
+  openGraph: {
+    title: 'Corestack — Data Center Jobs',
+    description:
+      'The job board for the people building the cloud. Operations, construction, power, cooling, and networking roles across the data center industry.',
+    url: SITE_URL,
+    siteName: 'Corestack',
+    type: 'website',
+  },
 }
 
-export default async function HomePage() {
-  const supabase = await createClient()
-  const { data: jobs, error: jobsError } = await supabase
-    .from('jobs')
-    .select('*')
-    .eq('status', 'active')
-    .order('is_featured', { ascending: false })
-    .order('created_at', { ascending: false })
-    .limit(60)
+interface PageProps {
+  searchParams: Promise<JobsBoardSearchParams>
+}
 
-  if (jobsError) {
-    console.error('Failed to fetch jobs:', jobsError.message)
-  }
-
-  const news = await getNewsWithFallback()
-
-  const dbResources = await getResources().catch(() => [])
-  const resources = dbResources.length > 0 ? dbResources : MOCK_RESOURCES
-
-  const categoryCounts = await getJobCategoryCounts().catch(() => [])
-
-  return (
-    <HomeClient
-      jobs={jobs ?? []}
-      news={news}
-      resources={resources}
-      categoryCounts={categoryCounts}
-    />
-  )
+export default async function HomePage({ searchParams }: PageProps) {
+  const sp = await searchParams
+  return <JobsBoard searchParams={sp} basePath="/" />
 }

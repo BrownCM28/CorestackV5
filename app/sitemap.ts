@@ -47,16 +47,14 @@ export default async function sitemap() {
 
   return [
     {
+      // The jobs board itself -- canonical for both "/" and "/jobs" (see
+      // app/page.tsx and app/jobs/page.tsx). /jobs is intentionally left
+      // out of the sitemap since its canonical tag points back here; listing
+      // both would read as duplicate content.
       url: SITE_URL,
       lastModified: new Date().toISOString(),
       changeFrequency: 'daily' as const,
       priority: 1,
-    },
-    {
-      url: `${SITE_URL}/jobs`,
-      lastModified: new Date().toISOString(),
-      changeFrequency: 'daily' as const,
-      priority: 0.9,
     },
     {
       url: `${SITE_URL}/companies`,

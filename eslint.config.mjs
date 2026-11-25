@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Archived homepage components (see components/home → _archive/home) --
+    // kept for reference, not part of the active app.
+    "_archive/**",
   ]),
 ]);
 

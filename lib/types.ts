@@ -137,6 +137,10 @@ export interface JobFilters {
   skills?: string[]
   minSalary?: number
   collection?: string
+  /** Sort is_featured jobs ahead of the normal recency order -- used by the
+   * jobs board (home + /jobs) to surface featured placements first, without
+   * changing the default order for category/collection pages. */
+  featuredFirst?: boolean
 }
 
 export interface CreateJobPayload {

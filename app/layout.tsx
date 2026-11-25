@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import { Geist, Geist_Mono } from 'next/font/google'
 import Script from 'next/script'
 import Link from 'next/link'
 import { Analytics } from '@vercel/analytics/next'
@@ -7,18 +6,8 @@ import MosaicNav from '@/components/nav/MosaicNav'
 import NewsTicker from '@/components/nav/NewsTicker'
 import { getNewsWithFallback } from '@/lib/api'
 import { SITE_URL } from '@/lib/constants'
-import { tabular } from '@/lib/fonts'
+import { tabular, geistSans, geistMono } from '@/lib/fonts'
 import './globals.css'
-
-const geistSans = Geist({
-  variable: '--font-geist-sans',
-  subsets: ['latin'],
-})
-
-const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
-  subsets: ['latin'],
-})
 
 export const metadata: Metadata = {
   title: {

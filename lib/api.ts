@@ -20,7 +20,11 @@ export async function getJobs(filters?: JobFilters): Promise<Job[]> {
     .from('jobs')
     .select('*')
     .eq('status', 'active')
-    .order('created_at', { ascending: false })
+
+  if (filters?.featuredFirst) {
+    query = query.order('is_featured', { ascending: false })
+  }
+  query = query.order('created_at', { ascending: false })
 
   if (filters?.category) {
     query = query.eq('category', filters.category)

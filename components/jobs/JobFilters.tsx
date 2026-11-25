@@ -6,9 +6,15 @@ import { Search, MapPin, ChevronLeft, ChevronRight } from 'lucide-react'
 import { CATEGORY_LABELS, CATEGORY_LIST } from '@/lib/constants'
 import { useUpdateParam } from '@/lib/useUpdateParam'
 
-export default function JobFilters() {
+interface Props {
+  /** Path filter-updating links target -- '/jobs' by default, or '/' when
+   * this is rendered on the root jobs board. */
+  basePath?: string
+}
+
+export default function JobFilters({ basePath = '/jobs' }: Props) {
   const params = useSearchParams()
-  const updateParam = useUpdateParam('/jobs')
+  const updateParam = useUpdateParam(basePath)
 
   const activeCategory = params.get('category') ?? ''
 

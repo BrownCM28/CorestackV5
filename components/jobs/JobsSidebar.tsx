@@ -6,11 +6,14 @@ import { useUpdateParam } from '@/lib/useUpdateParam'
 
 interface Props {
   companies: { company: string; count: number }[]
+  /** Path filter-updating links target -- '/jobs' by default, or '/' when
+   * this is rendered on the root jobs board. */
+  basePath?: string
 }
 
-export default function JobsSidebar({ companies }: Props) {
+export default function JobsSidebar({ companies, basePath = '/jobs' }: Props) {
   const params = useSearchParams()
-  const updateParam = useUpdateParam('/jobs')
+  const updateParam = useUpdateParam(basePath)
 
   const selectedCompanies = params.get('companies')?.split(',').filter(Boolean) ?? []
   const selectedSkills = params.get('skills')?.split(',').filter(Boolean) ?? []
